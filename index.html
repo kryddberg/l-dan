@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lagat – av Alexandra | Hemlagade matlådor</title>
+  <meta name="description" content="Lagat – av Alexandra. Hemlagade matlådor, lagade med omtanke. Beställ lunch och middag för veckan eller prenumerera." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehåll</a>
+
+  <!-- ============================================================
+       HEADER / LOGOTYP
+       Byt gärna text nedan om du vill ändra namn eller undertext.
+  ============================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Lagat – av Alexandra, till toppen av sidan">
+        <span class="brand-mark" aria-hidden="true">🍲</span>
+        <span class="brand-text">
+          <span class="brand-name">Lagat</span>
+          <span class="brand-sub">– av Alexandra</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Huvudmeny">
+        <a href="#koncept" class="nav-link">Koncept</a>
+        <a href="#bestall" class="nav-link">Beställ</a>
+        <a href="#nyhetsbrev" class="nav-link">Nyhetsbrev</a>
+        <a href="#kontakt" class="nav-link">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+    <!-- ============================================================
+         1) KONCEPT / STARTSIDA
+         Redigera rubrik, ingresstext och de tre snabbfördelarna här.
+    ============================================================= -->
+    <section id="koncept" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Hemlagade matlådor</p>
+          <h1>Mat lagad med omtanke — vecka efter vecka.</h1>
+          <p class="lead">
+            Beställ din matlåda eller prenumerera på en fast leverans. Alexandra lagar allt
+            från grunden med fräscha råvaror, redo att värmas och avnjutas hemma eller på jobbet.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#bestall">Beställ matlådor</a>
+            <a class="btn btn-ghost" href="#nyhetsbrev">Prenumerera på nyhetsbrev</a>
+          </div>
+
+          <div class="hero-points" role="list" aria-label="Snabba fördelar">
+            <div class="point" role="listitem">
+              <span class="point-ic" aria-hidden="true">🧑‍🍳</span>
+              <span class="point-txt">
+                <span class="point-title">Hemlagat</span>
+                <span class="point-sub">Tillagat av Alexandra</span>
+              </span>
+            </div>
+            <div class="point" role="listitem">
+              <span class="point-ic" aria-hidden="true">📦</span>
+              <span class="point-txt">
+                <span class="point-title">Veckopack</span>
+                <span class="point-sub">Lunch och/eller middag</span>
+              </span>
+            </div>
+            <div class="point" role="listitem">
+              <span class="point-ic" aria-hidden="true">🥗</span>
+              <span class="point-txt">
+                <span class="point-title">Fräscht</span>
+                <span class="point-sub">Planerat för hela veckan</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dekorativ bildyta. Vill du lägga in ett riktigt foto av Alexandra?
+             1) Lägg bildfilen i samma mapp som index.html, t.ex. "alexandra.jpg"
+             2) Ta bort kommentaren nedan och radera <div class="portrait-art">-blocket -->
+        <!--
+        <img class="portrait" src="alexandra.jpg" alt="Alexandra som lagar mat" loading="lazy" />
+        -->
+        <div class="hero-media">
+          <div class="portrait-card">
+            <div class="portrait-art" aria-hidden="true">
+              <span class="portrait-emoji">👩‍🍳</span>
+            </div>
+            <div class="portrait-overlay">
+              <span class="badge">Kock &amp; skapare</span>
+            </div>
+          </div>
+
+          <div class="week-card" aria-label="Exempel på hur beställning fungerar">
+            <p class="week-card-title">Så funkar det</p>
+            <ol class="week-steps">
+              <li>Välj vecka</li>
+              <li>Välj lunch/middag</li>
+              <li>Fyll i adress &amp; kontakt</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2) BESTÄLLNING
+         Formuläret skickas via Netlify Forms (ingen egen server behövs).
+         Submissions dyker upp i Netlify under Forms i sajtens admin.
+    ============================================================= -->
+    <section id="bestall" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Beställ din matlåda för veckan</h2>
+          <p class="section-sub">
+            Fyll i formuläret nedan så återkommer Alexandra med bekräftelse och betalning.
+          </p>
+        </div>
+
+        <form
+          class="order-form"
+          name="bestallning"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          action="/tack"
+        >
+          <input type="hidden" name="form-name" value="bestallning" />
+          <p class="hp-field">
+            <label>Fyll inte i detta fält: <input name="bot-field" /></label>
+          </p>
+
+          <div class="grid-2">
+            <label class="field">
+              <span class="label">Namn</span>
+              <input name="name" type="text" autocomplete="name" placeholder="Ditt namn" required />
+            </label>
+
+            <label class="field">
+              <span class="label">Telefon</span>
+              <input name="phone" type="tel" autocomplete="tel" placeholder="07X-XXX XX XX" required />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span class="label">E-post</span>
+              <input name="email" type="email" autocomplete="email" placeholder="namn@exempel.se" required />
+            </label>
+
+            <label class="field">
+              <span class="label">Vecka (startdatum)</span>
+              <input name="week" type="date" required />
+            </label>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend>Välj typ av leverans</legend>
+
+            <label class="check">
+              <input type="checkbox" name="mealType" value="lunch" />
+              <span>Lunch</span>
+            </label>
+
+            <label class="check">
+              <input type="checkbox" name="mealType" value="middag" />
+              <span>Middag</span>
+            </label>
+          </fieldset>
+
+          <div class="grid-2">
+            <label class="field">
+              <span class="label">Antal matlådor</span>
+              <input name="qty" type="number" min="1" max="30" value="5" />
+            </label>
+
+            <label class="field">
+              <span class="label">Önskemål / allergier</span>
+              <input name="notes" type="text" placeholder="t.ex. glutenfritt, nötter, mild mat..." />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span class="label">Adress</span>
+              <input name="address" type="text" autocomplete="street-address" placeholder="Gata, nr" required />
+            </label>
+
+            <label class="field">
+              <span class="label">Postnummer &amp; ort</span>
+              <input name="zipCity" type="text" autocomplete="postal-code" placeholder="123 45 Stad" required />
+            </label>
+          </div>
+
+          <div class="field">
+            <label class="check check-block">
+              <input type="checkbox" name="agree" required />
+              <span>Jag godkänner att Alexandra kontaktar mig om beställningen.</span>
+            </label>
+          </div>
+
+          <button class="btn btn-primary btn-wide" type="submit">
+            Skicka beställning
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3) NYHETSBREV
+    ============================================================= -->
+    <section id="nyhetsbrev" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Prenumerera på nyhetsbrev</h2>
+          <p class="section-sub">
+            Få veckans menyupplägg, erbjudanden och påminnelser om beställningsfönstret.
+          </p>
+        </div>
+
+        <form
+          class="newsletter"
+          name="nyhetsbrev"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          action="/tack"
+        >
+          <input type="hidden" name="form-name" value="nyhetsbrev" />
+          <p class="hp-field">
+            <label>Fyll inte i detta fält: <input name="bot-field" /></label>
+          </p>
+
+          <label class="field">
+            <span class="label">Din e-post</span>
+            <input name="newsletterEmail" type="email" autocomplete="email" placeholder="namn@exempel.se" required />
+          </label>
+
+          <label class="check check-block">
+            <input type="checkbox" name="newsletterAgree" required />
+            <span>Jag vill ta emot nyhetsbrev.</span>
+          </label>
+
+          <button class="btn btn-primary" type="submit">Prenumerera</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4) KONTAKT
+         Byt gärna e-post, telefon och öppettider här.
+    ============================================================= -->
+    <section id="kontakt" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Kontakt</h2>
+          <p class="section-sub">
+            Har du frågor om allergier, leverans eller prenumeration? Skriv till Alexandra.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-item">
+              <p class="contact-label">E-post</p>
+              <p class="contact-value">alexandra@exempel.se</p>
+            </div>
+            <div class="contact-item">
+              <p class="contact-label">Telefon</p>
+              <p class="contact-value">07X-XXX XX XX</p>
+            </div>
+            <div class="contact-item">
+              <p class="contact-label">Öppettider</p>
+              <p class="contact-value">Mån–Fre 09:00–18:00</p>
+            </div>
+          </div>
+
+          <form
+            class="contact-form"
+            name="kontakt"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            action="/tack"
+          >
+            <input type="hidden" name="form-name" value="kontakt" />
+            <p class="hp-field">
+              <label>Fyll inte i detta fält: <input name="bot-field" /></label>
+            </p>
+
+            <div class="grid-2">
+              <label class="field">
+                <span class="label">Namn</span>
+                <input type="text" name="contactName" autocomplete="name" placeholder="Ditt namn" required />
+              </label>
+
+              <label class="field">
+                <span class="label">E-post</span>
+                <input type="email" name="contactEmail" autocomplete="email" placeholder="namn@exempel.se" required />
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="label">Meddelande</span>
+              <textarea name="message" rows="5" placeholder="Skriv ditt meddelande..." required></textarea>
+            </label>
+
+            <button class="btn btn-ghost btn-wide" type="submit">Skicka meddelande</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-title">Lagat – av Alexandra</p>
+        <p class="footer-sub">© <span id="year"></span> Lagat – av Alexandra. Alla rättigheter förbehållna.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#koncept">Koncept</a>
+        <a href="#bestall">Beställ</a>
+        <a href="#nyhetsbrev">Nyhetsbrev</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

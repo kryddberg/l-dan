@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tack! – Lagat, av Alexandra</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Lagat – av Alexandra, till startsidan">
+        <span class="brand-mark" aria-hidden="true">🍲</span>
+        <span class="brand-text">
+          <span class="brand-name">Lagat</span>
+          <span class="brand-sub">– av Alexandra</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main class="thanks">
+    <div class="thanks-card">
+      <div class="thanks-emoji" aria-hidden="true">✅</div>
+      <h1>Tack så mycket!</h1>
+      <p class="section-sub">
+        Meddelandet har kommit fram. Alexandra återkommer till dig så snart som möjligt.
+      </p>
+      <a class="btn btn-primary" href="/">Tillbaka till startsidan</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-sub">© <span id="year"></span> Lagat – av Alexandra. Alla rättigheter förbehållna.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
